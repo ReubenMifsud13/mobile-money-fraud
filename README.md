@@ -45,3 +45,30 @@ Stop everything:
 docker compose down
 ```
 Do not put models/ in .dockerignore: the image needs the saved files.
+
+## The pipeline
+
+`make ci` runs every check in order and stops at the first failure.
+
+| Command | What it does |
+|---|---|
+| `make install` | Installs the dependencies and the package with its dev tools |
+| `make lint` | Runs Ruff on `src` and `tests` |
+| `make test` | Runs the unit tests |
+| `make validate` | Checks the data and the frozen holdout against the schema and verifies the holdout fingerprint |
+| `make gate` | Trains the model and scores the frozen holdout (steps 577-718); exits 1 if the metric is below the threshold, 2 if the holdout changed, 3 if a file is missing |
+| `make gate GATE_SPLIT=random` | Scores a random 20% split of the training period, for comparison |
+| `make train` | Trains the model and saves the model and receiver memory |
+| `make build` | Builds the Docker image, tagged with the version and the commit |
+| `make publish` | Pushes both image tags to the registry |
+| `make ci` | Runs lint, test, validate, gate, train and build |
+
+The gate metric and threshold are set in `config/config.yaml`.
+
+## Continuous integration
+
+On every push and pull request, GitHub Actions (`.github/workflows/ci.yml`) starts a clean machine, installs the project, downloads the processed PaySim data from the `data_v1` release, and runs `make ci`.
+
+On a push to `main`, and only if every check passed, the workflow publishes the image to `ghcr.io/reubenmifsud13/money-fraud` with two tags: the version (for example `0.4.0`) and the version with the short commit hash.
+
+To release a new version, change `version` in `pyproject.toml` and push to `main`. The tag, the image and `MODEL_VERSION` follow.
