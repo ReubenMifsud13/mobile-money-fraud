@@ -8,7 +8,7 @@ GATE_SPLIT ?= holdout
 
 install:
 	python3 -m pip install -r requirements.txt
-	python3 -m pip install --no-deps -e ".[dev]"
+	python3 -m pip install -e ".[dev]"
 
 lint:
 	ruff check src tests
