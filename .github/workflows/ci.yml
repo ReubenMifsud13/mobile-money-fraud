@@ -19,5 +19,5 @@ jobs:
         run: |
           mkdir -p data/processed
           curl -fL -o data/processed/05_paysim.parquet \
-            https://github.com/ReubenMifsud13/mobile-money-fraud/releases/download/data-v1/05_paysim.parquet
+            https://github.com/ReubenMifsud13/mobile-money-fraud/releases/download/data_v1/05_paysim.parquet
       - run: make ci
