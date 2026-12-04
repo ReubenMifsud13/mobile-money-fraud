@@ -10,3 +10,5 @@ docs/
 tests/
 scripts/
 *.ipynb
+.ruff_cache
+.hypothesis

@@ -50,7 +50,7 @@ def load_paysim(raw_dir, processed_dir, csv_file, kaggle_handle):
                        "dest_is_merchant": m_dest,
                        **{c: np.asarray(tbl[c]) for c in BALANCES},
                        "isFraud": np.asarray(tbl["isFraud"]), "isFlaggedFraud": np.asarray(tbl["isFlaggedFraud"])})
-    del tbl, k_orig, k_dest, codes
+    del k_orig, k_dest, codes
     Path(processed_dir).mkdir(parents=True, exist_ok=True)
     df.to_parquet(cache)
     logger.info("loaded + cached in %.0fs", time.time() - t)

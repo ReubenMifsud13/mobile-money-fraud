@@ -22,13 +22,13 @@ services:
 
   api:
     build: .
-    image: money-fraud:0.3
+    image: money-fraud:${MODEL_VERSION:-dev}
 
     ports:
       - "8888:8888"
 
     environment:
-      MODEL_VERSION: "0.3"
+      MODEL_VERSION: ${MODEL_VERSION:-dev}
       DATABASE_URL: postgresql://money:${DB_PASSWORD}@db:5432/money
 
     depends_on:

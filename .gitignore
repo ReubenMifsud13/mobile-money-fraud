@@ -1,0 +1,17 @@
+# Python virtual environment and secrets
+.venv/
+.env
+
+# Local datasets and trained models
+data/*
+!data/holdout.parquet
+models/
+
+# Python generated files
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*:Zone.Identifier

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "money_fraud"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.0",
@@ -24,7 +24,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.15",
+    "pandera>=0.30",
+    "hypothesis>=6.100",
+]
 
 [project.scripts]
-money-train = "money_fraud.train:main"  
+money-train = "money_fraud.train:main"
+money-validate = "money_fraud.validate:main"  
+money-gate = "money_fraud.evaluate:main"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

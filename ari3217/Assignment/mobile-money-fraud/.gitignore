@@ -1,7 +1,0 @@
-.venv/
-.env
-data/
-models/
-__pycache__/
-*.egg-info/
-.ipynb_checkpoints/

@@ -21,6 +21,9 @@ RUN pip install --no-cache-dir --no-deps .
 COPY models/model.joblib ./models/model.joblib
 COPY models/receiver_state.parquet ./models/receiver_state.parquet
 
+ARG MODEL_VERSION=dev
+ENV MODEL_VERSION=${MODEL_VERSION}
+
 # API port
 EXPOSE 8888
 
