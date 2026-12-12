@@ -9,6 +9,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      MLFLOW_TRACKING_URI: none
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

@@ -32,3 +32,9 @@ holdout_sha256: "76d9942e5eb3db643bc6a5ac0d1fe93b995faa7b49e8765f5e8b28da439acca
 # Quality Gate
 gate_metric: "average_precision"
 gate_threshold: 0.85
+
+# MLflow (Session 6). MLFLOW_TRACKING_URI in .env overrides tracking_uri.
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment: "money_fraud"
+  model_name: "money_fraud"

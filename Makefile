@@ -6,7 +6,7 @@ SOURCE ?=
 LABELS := $(if $(SOURCE),--label org.opencontainers.image.source=$(SOURCE))
 GATE_SPLIT ?= holdout
 
-.PHONY: install lint test validate gate build up version ci publish
+.PHONY: register install lint test validate gate build up version ci publish
 
 install:
 	python3 -m pip install -r requirements.txt
@@ -41,3 +41,6 @@ train:
 	money-train
 	
 ci: lint test validate gate train build
+
+register: train
+	money-registry register

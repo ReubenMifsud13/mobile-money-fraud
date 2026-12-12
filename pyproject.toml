@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "money_fraud"
-version = "0.4.0"
+version = "0.5.0"
 requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.0",
@@ -21,6 +21,8 @@ dependencies = [
     "uvicorn>=0.29",
     "psycopg[binary]>=3.2",
     "prometheus-client>=0.20",
+    "mlflow-skinny==3.17.2",
+    "skops>=0.13",
 ]
 
 [project.optional-dependencies]
@@ -35,6 +37,7 @@ dev = [
 money-train = "money_fraud.train:main"
 money-validate = "money_fraud.validate:main"  
 money-gate = "money_fraud.evaluate:main"
+money-registry = "money_fraud.registry:main"
 
 [tool.ruff]
 line-length = 120
