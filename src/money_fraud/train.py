@@ -163,6 +163,9 @@ def main(argv=None):
             })
             logged = mlflow.sklearn.log_model(model, name="model", serialization_format="cloudpickle")
             mlflow.set_tag("model_uri", logged.model_uri)
+            if args.split == "holdout":
+                # The receiver memory belongs to the model: the API loads both from the registry.
+                mlflow.log_artifact(state_path, artifact_path="receiver_state")
 
             Path(LAST_RUN).parent.mkdir(parents=True, exist_ok=True)
             Path(LAST_RUN).write_text(run.info.run_id)

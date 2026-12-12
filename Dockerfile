@@ -10,22 +10,17 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy and install our Python package
 COPY pyproject.toml .
 COPY src ./src
 COPY config ./config
 
 RUN pip install --no-cache-dir --no-deps .
 
-# Copy the already trained model and receiver history
-COPY models/model.joblib ./models/model.joblib
-COPY models/receiver_state.parquet ./models/receiver_state.parquet
+# The image holds code only. The model and its receiver memory come from the registry when the API starts.
+# The code version comes from pyproject.toml through `make build`; /ready reports it.
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 
-ARG MODEL_VERSION=dev
-ENV MODEL_VERSION=${MODEL_VERSION}
-
-# API port
 EXPOSE 8888
 
-# Start the API when the container runs
 CMD ["uvicorn", "money_fraud.api:app", "--host", "0.0.0.0", "--port", "8888"]
