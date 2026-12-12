@@ -44,7 +44,6 @@ Stop everything:
 ```bash
 docker compose down
 ```
-Do not put models/ in .dockerignore: the image needs the saved files.
 
 ## The pipeline
 
@@ -72,3 +71,45 @@ On every push and pull request, GitHub Actions (`.github/workflows/ci.yml`) star
 On a push to `main`, and only if every check passed, the workflow publishes the image to `ghcr.io/reubenmifsud13/money-fraud` with two tags: the version (for example `0.4.0`) and the version with the short commit hash.
 
 To release a new version, change `version` in `pyproject.toml` and push to `main`. The tag, the image and `MODEL_VERSION` follow.
+
+## Tracking and the model registry
+
+Start the services (database, API and MLflow):
+
+    make up
+
+MLflow is at http://localhost:5000. Train and record a run, then register it. A run is registered only if it passed the gate, came from committed code and used the forward split:
+
+    make register
+
+Other runs, recorded for comparison and never registered:
+
+    money-train --split random
+    money-train --neg-sample 0.2
+
+List versions and aliases, and name the version that production serves:
+
+    money-registry show
+    money-registry alias champion 1
+    money-registry alias challenger 2
+
+Attach a model card to a version:
+
+    money-registry card 1 docs/model_card.md
+
+## Serving and rollback
+
+The image holds code only. When the API starts it loads the `champion` model and its receiver memory from the registry.
+
+    curl localhost:8888/health      # alive: the process is running
+    curl localhost:8888/ready       # ready: a model is loaded, and which version
+
+`/ready` answers 503 until a model is loaded, and `/score` refuses with 503 too. The API keeps retrying, so it becomes ready by itself once MLflow is up.
+
+To roll back, move the alias and restart the API. Allow about 30 seconds, then check `/ready`:
+
+    make champion V=1
+
+Every stored prediction names the version that made it:
+
+    docker compose exec db psql -U money -d money -c "SELECT step, transaction_type, probability, model_version FROM predictions ORDER BY id DESC LIMIT 5;"
