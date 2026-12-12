@@ -81,13 +81,16 @@ def main(argv=None):
         if not client.search_registered_models(filter_string=f"name='{name}'"):
             logger.error("No model called %s is registered yet: run make register", name)
             sys.exit(1)
+        aliases = {}
+        for alias_name, version in client.get_registered_model(name).aliases.items():
+            aliases.setdefault(str(version), []).append(alias_name)
         metric_name = f"holdout_{config['gate_metric']}"
         for v in sorted(client.search_model_versions(f"name='{name}'"), key=lambda v: int(v.version)):
             run = client.get_run(v.run_id)
             metric = run.data.metrics.get(metric_name, float("nan"))
             print(
                 f"version {v.version:>3} {config['gate_metric']} {metric:.4f} "
-                f"neg_sample {run.data.params.get('neg_sample'):<6} {' '.join(v.aliases)}"
+                f"neg_sample {run.data.params.get('neg_sample'):<6} {' '.join(aliases.get(str(v.version), []))}"
             )
     sys.exit(0)
 
